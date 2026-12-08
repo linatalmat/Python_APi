@@ -17,6 +17,13 @@ app = FastAPI(
 app.add_exception_handler(RequestValidationError, gerer_erreur_validation)
 app.add_exception_handler(ValueError, gerer_erreur_valeur)
 
+
+@app.get("/sante", tags=["Santé"])
+def route_sante() -> dict[str, str]:
+    """Indique que l'API répond."""
+    return {"statut": "ok"}
+
+
 app.include_router(routeur_conversion)
 app.include_router(routeur_mathematiques)
 app.include_router(routeur_texte)

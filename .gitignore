@@ -1,5 +1,22 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+
+# Tests et couverture
+.pytest_cache/
+.ruff_cache/
 .coverage
-# Anciennes copies locales
-/Desktop/
+htmlcov/
+
+# Éditeurs et système
+.vscode/
+.idea/
+.DS_Store
