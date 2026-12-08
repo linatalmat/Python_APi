@@ -1,16 +1,16 @@
-from app.routes.texte import compter_voyelles, est_mdp_robuste, est_palindrome, inverser
+from app.outils.texte import compter_voyelles, est_mdp_robuste, est_palindrome, inverser
 
 
 def test_est_palindrome():
-    assert est_palindrome("kayak") == True
+    assert est_palindrome("kayak") is True
 
 
 def test_est_palindrome_faux():
-    assert est_palindrome("bonjour") == False
+    assert est_palindrome("bonjour") is False
 
 
 def test_est_palindrome_vide():
-    assert est_palindrome("") == True
+    assert est_palindrome("") is True
 
 
 def test_compter_voyelles():
@@ -38,12 +38,12 @@ def test_inverser_un_caractere():
 
 
 def test_est_mdp_robuste():
-    assert est_mdp_robuste("David@12") == True
+    assert est_mdp_robuste("David@12") is True
 
 
 def test_est_mdp_robuste_trop_court():
-    assert est_mdp_robuste("Davi") == False
+    assert est_mdp_robuste("Davi") is False
 
 
 def test_est_mdp_robuste_sans_majuscule():
-    assert est_mdp_robuste("david@12") == False
+    assert est_mdp_robuste("david@12") is False
