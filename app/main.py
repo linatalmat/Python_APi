@@ -2,8 +2,15 @@
 
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.erreurs import gerer_erreur_valeur, gerer_erreur_validation
+from app.erreurs import (
+    VERSION,
+    gerer_erreur_http,
+    gerer_erreur_valeur,
+    gerer_erreur_validation,
+    reponse,
+)
 from app.routes.conversion import router as routeur_conversion
 from app.routes.mathematiques import router as routeur_mathematiques
 from app.routes.texte import router as routeur_texte
@@ -11,17 +18,18 @@ from app.routes.texte import router as routeur_texte
 app = FastAPI(
     title="Mini API Python",
     description="API d'exercices de conversion, de mathématiques, de texte et de validation.",
-    version="1.0.0",
+    version=VERSION,
 )
 
 app.add_exception_handler(RequestValidationError, gerer_erreur_validation)
 app.add_exception_handler(ValueError, gerer_erreur_valeur)
+app.add_exception_handler(StarletteHTTPException, gerer_erreur_http)
 
 
 @app.get("/sante", tags=["Santé"])
-def route_sante() -> dict[str, str]:
+def route_sante() -> dict:
     """Indique que l'API répond."""
-    return {"statut": "ok"}
+    return reponse({"statut": "ok"})
 
 
 app.include_router(routeur_conversion)

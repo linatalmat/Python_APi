@@ -55,4 +55,4 @@ def test_route_email_invalide():
     response = client.get("/email-valide/abc")
 
     assert response.status_code == 400
-    assert response.json()["detail"] == "Adresse e-mail invalide"
+    assert response.json()["erreur"] == "Adresse e-mail invalide"
