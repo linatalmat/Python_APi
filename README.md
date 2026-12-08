@@ -35,7 +35,17 @@ L'API répond sur http://localhost:8000 et sa documentation interactive est sur 
 
 ## Utilisation
 
-Toutes les routes sont en `GET`. Une entrée invalide renvoie une erreur **400** avec un champ `detail`.
+Toutes les routes sont en `GET` et renvoient le même format :
+
+```json
+{"resultat": 120, "erreur": null, "version": "1.1.0"}
+```
+
+En cas d'erreur, `resultat` vaut `null`, `erreur` contient le message et le code HTTP reste le bon (400 pour une entrée invalide, 404 pour une route inconnue) :
+
+```json
+{"resultat": null, "erreur": "n doit être positif", "version": "1.1.0"}
+```
 
 | Module | Route | Exemple |
 |---|---|---|
@@ -55,7 +65,7 @@ Toutes les routes sont en `GET`. Une entrée invalide renvoie une erreur **400**
 
 ```bash
 curl http://localhost:8000/factorielle/5
-# {"resultat":120}
+# {"resultat":120,"erreur":null,"version":"1.1.0"}
 ```
 
 ## Tests
