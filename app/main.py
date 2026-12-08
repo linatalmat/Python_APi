@@ -9,6 +9,7 @@ from app.erreurs import (
     gerer_erreur_http,
     gerer_erreur_valeur,
     gerer_erreur_validation,
+    reponse,
 )
 from app.routes.conversion import router as routeur_conversion
 from app.routes.mathematiques import router as routeur_mathematiques
@@ -26,9 +27,9 @@ app.add_exception_handler(StarletteHTTPException, gerer_erreur_http)
 
 
 @app.get("/sante", tags=["Santé"])
-def route_sante() -> dict[str, str]:
+def route_sante() -> dict:
     """Indique que l'API répond."""
-    return {"statut": "ok"}
+    return reponse({"statut": "ok"})
 
 
 app.include_router(routeur_conversion)
