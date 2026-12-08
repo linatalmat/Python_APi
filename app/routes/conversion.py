@@ -5,7 +5,12 @@ from typing import Any
 from fastapi import APIRouter, Query
 
 from app.erreurs import reponse
-from app.outils.conversion import celsius_fahrenheit, euros_devise, km_miles
+from app.outils.conversion import (
+    celsius_fahrenheit,
+    euros_devise,
+    kg_livres,
+    km_miles,
+)
 from app.outils.validation import code_postal
 
 router = APIRouter(tags=["Conversion et code postal"])
@@ -29,6 +34,12 @@ def route_euros_devise(
 ) -> dict[str, Any]:
     """Convertit un montant en euros au taux de change fourni."""
     return reponse(euros_devise(euros, taux))
+
+
+@router.get("/conversion/kg-livres")
+def route_kg_livres(kilogrammes: float = Query(...)) -> dict[str, Any]:
+    """Convertit des kilogrammes en livres."""
+    return reponse(kg_livres(kilogrammes))
 
 
 @router.get("/validation/code-postal")
