@@ -60,6 +60,7 @@ En cas d'erreur, `resultat` vaut `null`, `erreur` contient le message et le code
 | Conversion | `/conversion/celsius-fahrenheit?celsius=` | `/conversion/celsius-fahrenheit?celsius=20` |
 | Conversion | `/conversion/km-miles?kilometres=` | `/conversion/km-miles?kilometres=10` |
 | Conversion | `/conversion/euros-devise?euros=&taux=` | `/conversion/euros-devise?euros=10&taux=1.1` |
+| Conversion | `/conversion/kg-livres?kilogrammes=` | `/conversion/kg-livres?kilogrammes=10` |
 | Validation | `/email-valide/{email}` | `/email-valide/test@example.com` |
 | Validation | `/validation/code-postal?code=` | `/validation/code-postal?code=75001` |
 
