@@ -32,4 +32,4 @@ def test_route_code_postal():
 def test_route_code_postal_invalide_retourne_400():
     reponse = client.get("/validation/code-postal?code=7500A")
     assert reponse.status_code == 400
-    assert "cinq chiffres" in reponse.json()["detail"]
+    assert "cinq chiffres" in reponse.json()["erreur"]
