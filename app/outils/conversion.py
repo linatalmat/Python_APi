@@ -34,3 +34,11 @@ def euros_devise(euros: float, taux: float) -> float:
     if taux <= 0:
         raise ValueError("taux doit être strictement positif")
     return round(euros * taux, 2)
+
+
+def kg_livres(kilogrammes: float) -> float:
+    """Convertit des kilogrammes en livres."""
+    kilogrammes = _valider_nombre(kilogrammes, "kilogrammes")
+    if kilogrammes < 0:
+        raise ValueError("kilogrammes doit être positif ou nul")
+    return round(kilogrammes * 2.20462, 2)

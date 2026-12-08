@@ -1,6 +1,6 @@
 import pytest
 
-from app.outils.conversion import celsius_fahrenheit, euros_devise, km_miles
+from app.outils.conversion import celsius_fahrenheit, euros_devise, kg_livres, km_miles
 
 
 def test_celsius_fahrenheit_cas_normal():
@@ -40,3 +40,16 @@ def test_euros_devise_limite_zero():
 def test_euros_devise_erreur_taux():
     with pytest.raises(ValueError):
         euros_devise(10, 0)
+
+
+def test_kg_livres_cas_normal():
+    assert kg_livres(10) == 22.05
+
+
+def test_kg_livres_limite_zero():
+    assert kg_livres(0) == 0
+
+
+def test_kg_livres_erreur_negatif():
+    with pytest.raises(ValueError):
+        kg_livres(-1)
