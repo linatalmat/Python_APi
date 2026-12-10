@@ -15,6 +15,7 @@ from app.routes.conversion import router as routeur_conversion
 from app.routes.mathematiques import router as routeur_mathematiques
 from app.routes.texte import router as routeur_texte
 
+
 app = FastAPI(
     title="Mini API Python",
     description="API d'exercices de conversion, de mathématiques, de texte et de validation.",
@@ -31,6 +32,9 @@ def route_sante() -> dict:
     """Indique que l'API répond."""
     return reponse({"statut": "ok"})
 
+class RequeteLot(BaseModel):
+    operation: str
+    valeurs: list[Any] = Field(min_length=1)
 
 app.include_router(routeur_conversion)
 app.include_router(routeur_mathematiques)
